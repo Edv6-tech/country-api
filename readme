@@ -1,0 +1,154 @@
+# Country Intelligence API
+
+This project is a simple PHP-based backend that fetches country data from an external API, stores it in a database, and generates a PDF report.
+
+---
+
+## Features
+
+* Import country data from an external API
+* Store country data in a database
+* Retrieve all stored countries
+* Retrieve a single country
+* Generate a PDF report for a country
+
+---
+
+## Technologies
+
+* PHP
+* MySQL
+* Composer
+* Dompdf
+* Guzzle
+
+---
+
+## Project Structure
+
+```
+country-api/
+│
+├── app/
+│   ├── Controllers/
+│   ├── Services/
+│   ├── Models/
+│   ├── Routes/
+│   └── Helpers/
+│
+├── config/
+├── database/
+├── public/
+├── storage/
+├── vendor/
+├── composer.json
+└── README.md
+```
+
+---
+
+## Installation
+
+1. Move the project to:
+
+```
+C:\xampp\htdocs\
+```
+
+2. Install dependencies:
+
+```
+composer install
+```
+
+3. Start Apache and MySQL from XAMPP.
+
+---
+
+## Database Setup
+
+Create a database, then create the `countries` table:
+
+```
+CREATE TABLE countries (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255),
+    capital VARCHAR(255),
+    population INT,
+    region VARCHAR(255),
+    flag TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+Update your database connection in:
+
+```
+config/database.php
+```
+
+---
+
+## API Endpoints
+
+### Import Country
+
+```
+POST /api/countries/import
+```
+
+Request body:
+
+```
+{
+  "name": "Cameroon"
+}
+```
+
+---
+
+### Get All Countries
+
+```
+GET /api/countries
+```
+
+---
+
+### Get Single Country
+
+```
+GET /api/countries/{id}
+```
+
+---
+
+### Generate PDF Report
+
+```
+GET /api/countries/{id}/report
+```
+
+---
+
+## Running the Project
+
+Open in browser:
+
+```
+http://localhost/country-api/public/
+```
+
+---
+
+## Notes
+
+* Make sure Apache is running
+* Composer dependencies must be installed
+* Internet connection is required for external API calls
+
+---
+
+## Author
+
+Nahbila Faith
